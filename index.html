@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zetelgids">
+<link rel="apple-touch-icon" href="icon.png">
+<title>De Zetelgids</title>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#1f2a30;--soft:#56646b;--acc:#8a2f2b;--line:#ddd3c0}
+@media (prefers-color-scheme:dark){:root{--bg:#171c1f;--card:#222a2e;--ink:#f1ece2;--soft:#b4bfc4;--acc:#e08a7e;--line:#38444a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 16px 100px}
+h2{font:700 24px Georgia,serif;margin:22px 0 10px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:8px 14px}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;display:flex;gap:12px}
+.card img{width:84px;height:126px;object-fit:cover;border-radius:8px;flex:none;background:var(--line)}
+.card>div{flex:1;min-width:0}
+.card h3{margin:0 0 4px;font:700 21px Georgia,serif}
+.card p{margin:6px 0 10px}
+.meta{color:var(--soft);font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}.thumb{min-width:56px;font-size:22px;padding:4px 10px}
+.brand{text-align:center;margin:4px 0 14px}.brand h1{font:700 30px Georgia,serif;margin:0;color:var(--acc)}.brand p{margin:0;color:var(--soft);font-size:15px}
+.hi{display:flex;gap:12px;align-items:center}.hi svg{flex:none}.hi figure{margin:0;text-align:center;font-size:14px;font-weight:600}
+.bubble{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin:0}
+.demo{font-size:15px;color:var(--soft);text-align:center;margin:10px 0 0}
+.f{width:100%;box-sizing:border-box;min-height:50px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.chips button{min-height:44px;padding:6px 12px}
+label,.lbl{font-weight:600;display:block;margin-bottom:6px}
+.count{color:var(--soft);margin:4px 0 10px}
+.credit{font-size:13px;color:var(--soft);text-align:center;margin-top:30px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;justify-content:center;background:var(--bg);border-top:1px solid var(--line);padding:10px}nav button{flex:1;max-width:170px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="brand"><h1>🛋️ De Zetelgids</h1><p>met Karin en Dirk</p></header>
+<div class="hi">
+<figure><svg width="72" height="89" viewBox="0 0 100 124" role="img" aria-label="Karin">
+<path d="M14 124V112Q16 94 50 92Q84 94 86 112V124Z" fill="#23272d"/>
+<path d="M40 93L50 106L60 93Z" fill="#f4f1ea"/>
+<rect x="44" y="76" width="12" height="18" rx="5" fill="#e9b496"/>
+<path d="M20 62Q14 22 50 20Q84 20 82 58Q82 74 74 80L72 56Z" fill="#e9e4d8"/>
+<ellipse cx="50" cy="56" rx="26" ry="28" fill="#f0c2a4"/>
+<circle cx="76" cy="60" r="4" fill="#e9b496"/>
+<circle cx="76.5" cy="66" r="2" fill="none" stroke="#c99a3c" stroke-width="1.3"/>
+<path d="M18 66Q12 30 40 22Q66 16 80 34Q82 44 78 50Q70 36 52 40Q36 44 30 58Q26 70 28 80Q20 76 18 66Z" fill="#f5f1e8"/>
+<path d="M30 58Q36 44 52 40Q66 37 76 46" fill="none" stroke="#d9d2c2" stroke-width="1.6"/>
+<path d="M24 50Q30 34 46 28" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+<ellipse cx="38" cy="68" rx="5" ry="3" fill="#e8907c" opacity=".45"/>
+<ellipse cx="66" cy="68" rx="5" ry="3" fill="#e8907c" opacity=".45"/>
+<path d="M36.5 59Q40 55.5 43.5 59M56.5 59Q60 55.5 63.5 59" fill="none" stroke="#2a2f35" stroke-width="2.2" stroke-linecap="round"/>
+<g fill="#cfd8e3" fill-opacity=".25" stroke="#5f6b7a" stroke-width="2"><circle cx="40" cy="58" r="8.5"/><circle cx="61" cy="58" r="8.5"/></g>
+<path d="M48.5 57Q50.5 55 52.5 57" fill="none" stroke="#5f6b7a" stroke-width="2"/>
+<path d="M50 61Q48 66 51 67" fill="none" stroke="#c98b6e" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M39 72Q50 74 61 72Q58 83 50 83Q42 83 39 72Z" fill="#a8493f"/>
+<path d="M40.5 72.6Q50 74.6 59.5 72.6L58.8 75.4Q50 76.6 41.2 75.4Z" fill="#fff"/>
+<path d="M39 72Q50 74 61 72" fill="none" stroke="#c4615a" stroke-width="1.5" stroke-linecap="round"/>
+</svg><figcaption>Karin</figcaption></figure>
+<figure><svg width="72" height="89" viewBox="0 0 100 124" role="img" aria-label="Dirk">
+<path d="M12 124V112Q14 92 50 90Q86 92 88 112V124Z" fill="#26344d"/>
+<path d="M38 91L50 112L62 91Z" fill="#d7e4ef"/>
+<path d="M38 91L44 100L50 92M62 91L56 100L50 92" fill="#e9f0f6" stroke="#b8c9d8" stroke-width="1"/>
+<path d="M30 92L50 124L36 124Z M70 92L50 124L64 124Z" fill="#1d2a3f"/>
+<rect x="43" y="74" width="14" height="18" rx="5" fill="#cf9570"/>
+<circle cx="23" cy="56" r="5" fill="#cf9570"/>
+<circle cx="77" cy="56" r="5" fill="#cf9570"/>
+<path d="M23 54Q22 20 50 18Q78 20 77 54Q77 80 64 88Q57 92 50 92Q43 92 36 88Q23 80 23 54Z" fill="#dba481"/>
+<path d="M24 58Q23 48 25 43Q27 50 28 58ZM76 58Q77 48 75 43Q73 50 72 58Z" fill="#7a746d" opacity=".7"/>
+<path d="M33 26Q42 20 52 21" fill="none" stroke="#f3c9ab" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<path d="M25 58Q26 80 38 88Q44 92 50 92Q56 92 62 88Q74 80 75 58Q72 70 66 72Q58 68 50 69Q42 68 34 72Q28 70 25 58Z" fill="#8f8981" opacity=".9"/>
+<path d="M34 72Q42 66 50 67.5Q58 66 66 72Q60 70 50 71Q40 70 34 72Z" fill="#5d544b"/>
+<path d="M46 85Q50 89 54 85L52 92H48Z" fill="#6b625a"/>
+<path d="M38 73Q50 76 62 73Q59 84 50 84Q41 84 38 73Z" fill="#9c4238"/>
+<path d="M39.5 73.6Q50 76.4 60.5 73.6L59.8 76.6Q50 78 40.2 76.6Z" fill="#fff"/>
+<path d="M36.5 53Q40 49.5 43.5 53M56.5 53Q60 49.5 63.5 53" fill="none" stroke="#2a2f35" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M34 44Q40 41 46 43M54 43Q60 41 66 44" fill="none" stroke="#6e6862" stroke-width="2" stroke-linecap="round"/>
+<g fill="#f6e7d3" fill-opacity=".15" stroke="#5a3218" stroke-width="3"><circle cx="39.5" cy="52.5" r="9"/><circle cx="60.5" cy="52.5" r="9"/></g>
+<g fill="none" stroke="#a06a35" stroke-width="1" stroke-dasharray="2 3" opacity=".8"><circle cx="39.5" cy="52.5" r="9"/><circle cx="60.5" cy="52.5" r="9"/></g>
+<path d="M48.5 51Q50 49 51.5 51M30.5 51L24 50M69.5 51L76 50" fill="none" stroke="#5a3218" stroke-width="2.4"/>
+<path d="M50 56Q48 62 51.5 63" fill="none" stroke="#b97d5c" stroke-width="1.5" stroke-linecap="round"/>
+</svg><figcaption>Dirk</figcaption></figure>
+<p class="bubble" id="say" aria-live="polite"></p>
+</div>
+<p class="demo" id="status"></p>
+
+<section id="v-home">
+<h2>Tip van de dag</h2>
+<div id="tip"></div>
+<button id="again" style="width:100%">🎲 Geef ons een andere tip</button>
+</section>
+
+<section id="v-search" hidden>
+<h2>Zoeken</h2>
+<label for="q">Titel</label><input class="f" id="q" type="search" placeholder="Typ een titel…">
+<span class="lbl" id="g-lbl">Wat voor iets?</span><div class="chips" id="genres" role="group" aria-labelledby="g-lbl"></div>
+<span class="lbl" id="d-lbl">Uit welke periode?</span><div class="chips" id="decades" role="group" aria-labelledby="d-lbl"></div>
+<label for="year">Of een precies jaar</label><input class="f" id="year" type="number" inputmode="numeric" placeholder="Bv. 1985">
+<label for="kind">Film of reeks</label><select class="f" id="kind"><option value="">Allebei</option><option>Film</option><option>Reeks</option></select>
+<label for="src">Waar kijken</label><select class="f" id="src"><option value="">Overal</option><option>Netflix</option><option>Streamz</option><option>VRT MAX</option></select>
+<p class="count" id="count" aria-live="polite"></p>
+<div id="results"></div>
+<button id="more" hidden style="width:100%">Toon er meer</button>
+</section>
+
+<section id="v-seen" hidden>
+<h2>Al gezien</h2>
+<form id="add"><label for="own">Zelf een film of reeks toevoegen</label><input class="f" id="own" placeholder="Naam van de film of reeks"><button>Toevoegen</button></form>
+<div id="seen" style="margin-top:14px"></div>
+</section>
+
+<p class="credit">Gegevens over films en reeksen: TMDB. Waar je kunt kijken: JustWatch.<br>Deze app gebruikt de TMDB API, maar wordt niet door TMDB onderschreven of gecertificeerd.</p>
+</main>
+
+<nav>
+<button data-v="home" aria-pressed="true">Vandaag</button>
+<button data-v="search" aria-pressed="false">Zoeken</button>
+<button data-v="seen" aria-pressed="false">Gezien</button>
+</nav>
+
+<script>
+const GENRES=["Comedy","Historisch","Western","Thriller","Mystery","Drama","Misdaad","Romantiek","Familie","Sitcom","Dramaserie","Politie- en misdaadserie","Soap","Lifestyle"];
+const DECADES=[["Alle",0,9999],["Voor 1960",0,1959],["Jaren 60",1960,1969],["Jaren 70",1970,1979],["Jaren 80",1980,1989],["Jaren 90",1990,1999],["Jaren 2000",2000,2009],["Jaren 2010",2010,2019],["Jaren 2020",2020,2029]];
+// Proefgegevens: worden alleen gebruikt als data.json (de echte lijst) niet te vinden is.
+const SAMPLE=[
+["De stille kade","Reeks",2023,["Politie- en misdaadserie"],["Netflix"],"Een havenarbeider verdwijnt en niemand op de dokken wil iets gezien hebben."],
+["Mist over de Leie","Reeks",2019,["Politie- en misdaadserie","Mystery"],["Streamz"],"Een gepensioneerde speurder heropent zijn enige onopgeloste zaak."],
+["Het laatste testament","Film",2015,["Drama"],["Streamz"],"Drie zussen ontdekken dat hun vader een tweede leven had."],
+["Kamer 14","Film",2021,["Thriller"],["Netflix"],"Een nachtportier hoort geklop uit een kamer die leeg hoort te zijn."],
+["Nachttrein naar Wenen","Film",1984,["Thriller","Mystery"],["Netflix"],"Een treinconductrice ziet een passagier verdwijnen tussen twee haltes."],
+["Het verloren signaal","Film",1987,["Thriller"],["Streamz"],"Een radiozendamateur vangt een noodoproep op die niemand anders hoort."],
+["Winter in Oostende","Reeks",2024,["Dramaserie"],["Streamz"],"Een familiehotel moet nog één seizoen overleven."],
+["Stof over de prairie","Film",1968,["Western"],["Netflix"],"Een postkoets komt aan met één passagier te weinig."],
+["De gravin van Gent","Film",2006,["Historisch","Drama"],["Netflix"],"Een jonge weduwe houdt in 1580 een stad bijeen tijdens het beleg."],
+["Huize Peeters","Reeks",1996,["Sitcom"],["Streamz"],"Drie generaties onder één dak, en één badkamer."],
+["Taart voor twee","Film",2012,["Romantiek","Comedy"],["Netflix"],"Twee rivaliserende bakkers moeten samen een bruidstaart maken."],
+["De Kerselaar","Reeks",2001,["Soap"],["Streamz"],"Liefde, ruzie en geheimen in een dorpscafé aan de Schelde."],
+["Op Zondag","Reeks",2022,["Lifestyle"],["Streamz"],"Bekende Vlamingen koken voor elkaar in hun eigen keuken."],
+["Opa op reis","Film",2018,["Familie","Comedy"],["Netflix"],"Een grootvader neemt zijn kleinkinderen mee op een camperreis die anders loopt."],
+["Het geheim van kasteel Ter Heide","Film",1975,["Mystery","Familie"],["Streamz"],"Vier kinderen vinden een kaart in de bibliotheek van hun oom."],
+["Dossier Vermeulen","Film",1991,["Misdaad","Drama"],["Netflix"],"Een jonge advocate botst op een oude fraudezaak."],
+["Blauw in de buurt","Reeks",1999,["Politie- en misdaadserie","Comedy"],["Streamz"],"Twee wijkagenten met heel verschillende ideeën over orde."],
+["Lachen met Lieve","Reeks",1982,["Sitcom"],["Netflix"],"Een kapsalon waar meer verteld dan geknipt wordt."]
+].map(([titel,soort,jaar,genres,waar,over])=>({titel,soort,jaar,genres,waar,over,poster:null}));
+
+const $=s=>document.querySelector(s);
+let T=SAMPLE,seen=[],genre="",decade=0,vote={},shown=30;
+try{vote=JSON.parse(localStorage.getItem("mening"))||{}}catch(e){}
+try{seen=JSON.parse(localStorage.getItem("gezien"))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem("gezien",JSON.stringify(seen));localStorage.setItem("mening",JSON.stringify(vote))}catch(e){}};
+const say=t=>$("#say").textContent=t;
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function card(t){
+ const c=el("div","","card"),body=el("div");
+ if(t.poster){const i=el("img");i.src="https://image.tmdb.org/t/p/w185"+t.poster;i.alt="";i.loading="lazy";c.append(i)}
+ body.append(el("h3",t.titel),el("div",[t.soort,t.jaar,t.genres.join(", "),t.waar.join(" & ")].filter(Boolean).join(" · "),"meta"),el("p",t.over||"Nog geen beschrijving."));
+ body.append(buttons(t.titel));c.append(body);return c;
+}
+function buttons(n){
+ const row=el("div","","btns"),done=seen.includes(n),b=el("button",done?"✓ Al gezien":"Al gezien");
+ b.setAttribute("aria-pressed",done);
+ b.onclick=()=>{toggle(n);say(done?"Goed, we halen het weer van je lijst.":"Genoteerd! Vonden jullie hem goed? Geef gerust een duimpje.")};
+ row.append(b);
+ [["ja","👍","Goed"],["nee","👎","Niet goed"]].forEach(([v,icon,l])=>{
+  const k=el("button",icon);k.setAttribute("aria-label",l);k.setAttribute("aria-pressed",vote[n]===v);k.className="thumb";
+  k.onclick=()=>{vote[n]=vote[n]===v?"":v;if(vote[n]&&!seen.includes(n))seen.push(n);save();render();
+   say(!vote[n]?"Oké, mening gewist.":v==="ja"?"Fijn! Dan tippen we meer in die stijl.":"Jammer! Dat onthouden we.")};
+  row.append(k)});
+ return row;
+}
+function toggle(n){seen=seen.includes(n)?seen.filter(x=>x!==n):[...seen,n];save();render()}
+let tipNow=null;
+function candidates(){
+ let left=T.filter(t=>!seen.includes(t.titel));
+ const liked=new Set(T.filter(t=>vote[t.titel]==="ja").flatMap(t=>t.genres));
+ const disliked=new Set(T.filter(t=>vote[t.titel]==="nee").flatMap(t=>t.genres));
+ const fav=left.filter(t=>t.genres.some(g=>liked.has(g)));
+ const ok=left.filter(t=>!t.genres.every(g=>disliked.has(g)&&!liked.has(g)));
+ left=fav.length?fav:ok.length?ok:left;
+ return left.slice(0,80); // kies uit de populairste
+}
+function tip(){
+ // De tip blijft staan tot ze een andere vragen, ook als ze hem net als gezien aanduiden.
+ let t=tipNow&&T.find(x=>x.titel===tipNow);
+ if(!t){const c=candidates(),day=Math.floor(Date.now()/864e5);t=c.length?c[day%c.length]:null;tipNow=t&&t.titel}
+ $("#tip").replaceChildren(t?card(t):el("p","Amai, alles al gezien! Morgen zoeken we verder."));
+ $("#again").hidden=!candidates().some(x=>x.titel!==tipNow);
+}
+function another(){
+ const c=candidates().filter(x=>x.titel!==tipNow);if(!c.length)return;
+ tipNow=c[Math.floor(Math.random()*c.length)].titel;tip();
+ const lines=["Wat dachten jullie hiervan?","Deze dan misschien?","Dirk zweert bij deze!","Karin had deze al lang op haar lijstje."];
+ say(lines[Math.floor(Math.random()*lines.length)]);
+}
+function results(){
+ const q=$("#q").value.trim().toLowerCase(),y=+$("#year").value,k=$("#kind").value,s=$("#src").value,[,lo,hi]=DECADES[decade];
+ const r=T.filter(t=>(!genre||t.genres.includes(genre))&&(y?t.jaar===y:(t.jaar||0)>=lo&&(t.jaar||0)<=hi)&&(!k||t.soort===k)&&(!s||t.waar.includes(s))&&t.titel.toLowerCase().includes(q));
+ $("#count").textContent=r.length===1?"1 titel gevonden":r.length+" titels gevonden";
+ $("#results").replaceChildren(...(r.length?r.slice(0,shown).map(card):[el("p","Niets gevonden. Probeer eens een filter minder.")]));
+ $("#more").hidden=r.length<=shown;
+}
+function seenList(){
+ $("#seen").replaceChildren(...(seen.length?seen.map(n=>{const c=el("div","","card"),b=el("div");b.append(el("h3",n),buttons(n));c.append(b);return c}):[el("p","Nog niets op de lijst.")]));
+}
+function render(){tip();results();seenList()}
+function chips(box,labels,onpick){labels.forEach((g,i)=>{const b=el("button",g);b.setAttribute("aria-pressed",i===0);b.onclick=()=>{box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));onpick(i,g);shown=30;results()};box.append(b)})}
+chips($("#genres"),["Alles",...GENRES],(i,g)=>genre=i?g:"");
+chips($("#decades"),DECADES.map(d=>d[0]),i=>{decade=i;$("#year").value=""});
+$("#again").onclick=another;
+$("#more").onclick=()=>{shown+=30;results()};
+const lines={home:"Dag! Wij zijn Karin en Dirk, jullie zetelgidsen. Dit zouden wij vanavond kiezen.",search:"Waar hebben jullie zin in? Een thriller uit de jaren 80, misschien?",seen:"Hier staat alles wat jullie al gezien hebben."};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ for(const v in lines)$("#v-"+v).hidden=v!==b.dataset.v;
+ say(lines[b.dataset.v]);scrollTo(0,0);
+});
+["q","year","kind","src"].forEach(i=>$("#"+i).oninput=()=>{shown=30;results()});
+$("#add").onsubmit=e=>{e.preventDefault();const n=$("#own").value.trim();if(n&&!seen.includes(n)){seen.push(n);save();render();say("Staat erbij!")}$("#own").value=""};
+say(lines.home);
+$("#status").textContent="Proefversie: deze titels zijn verzonnen voorbeelden.";
+render();
+fetch("data.json",{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+ if(!d.titels||!d.titels.length)return;
+ T=d.titels;
+ $("#status").textContent=`${T.length} films en reeksen · bijgewerkt op ${new Date(d.bijgewerkt).toLocaleDateString("nl-BE",{day:"numeric",month:"long"})}`;
+ render();
+}).catch(()=>{});
+</script>
+</body>
+</html>
