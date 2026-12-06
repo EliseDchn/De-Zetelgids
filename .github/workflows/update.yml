@@ -1,0 +1,55 @@
+name: Titels bijwerken en publiceren
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # elke nacht rond 4u17 Belgische tijd
+  workflow_dispatch:        # knop "Run workflow" om het meteen te doen
+  push:
+    branches: [main]        # ook na elke aanpassing aan de app
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: zetelgids
+  cancel-in-progress: false
+
+jobs:
+  bijwerken:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Films en reeksen ophalen bij TMDB
+        run: python fetch_titles.py
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+
+      - name: Nieuwe lijst bewaren
+        run: |
+          git config user.name "zetelgids-bot"
+          git config user.email "zetelgids-bot@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet || git commit -m "Titels bijgewerkt"
+          git push
+
+      - name: Website klaarzetten
+        run: |
+          mkdir site
+          cp index.html data.json icon.png site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
