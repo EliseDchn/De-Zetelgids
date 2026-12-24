@@ -42,7 +42,7 @@ jobs:
       - name: Website klaarzetten
         run: |
           mkdir site
-          cp index.html data.json icon.png site/
+          cp index.html data.json icon*.png manifest.webmanifest site/
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

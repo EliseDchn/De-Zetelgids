@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Haalt alle films en reeksen op Netflix, Streamz en VRT MAX in Belgie op via TMDB
+"""Haalt alle films en reeksen op Netflix, Streamz, VRT MAX, Apple TV, Disney+ en
+Prime Video in Belgie op via TMDB
 en schrijft ze naar data.json, de lijst die De Zetelgids toont.
 
 Draait elke nacht vanzelf via GitHub Actions (zie .github/workflows/update.yml).
@@ -20,7 +21,16 @@ if not TOKEN:
 API = "https://api.themoviedb.org/3"
 REGION = "BE"
 LANGUAGE = os.environ.get("TMDB_LANGUAGE", "nl-NL")   # Nederlandse titels en beschrijvingen
-PROVIDERS = ["Netflix", "Streamz", "VRT MAX"]                  # namen zoals TMDB/JustWatch ze noemt
+# Naam in de app -> stukjes tekst waaraan we de dienst herkennen in de lijst van TMDB/JustWatch.
+# TMDB verandert soms een naam (bv. "Apple TV Plus" -> "Apple TV"), daarom zoeken we op stukjes.
+PROVIDERS = {
+    "Netflix": ["netflix"],
+    "Streamz": ["streamz"],
+    "VRT MAX": ["vrt max", "vrt"],
+    "Apple TV": ["apple tv"],
+    "Disney+": ["disney"],
+    "Prime Video": ["prime video"],
+}
 MAX_PAGES = int(os.environ.get("MAX_PAGES", "40"))    # 20 titels per pagina
 
 # TMDB-genre (id) -> categorieen in de app.
@@ -60,16 +70,21 @@ def get(path, **params):
 
 
 def provider_ids(kind):
+    """Geeft per dienst in de app de TMDB-nummers terug, bv. {"Disney+": "337"}.
+    Varianten zoals "Netflix basic with Ads" tellen mee; extra kanalen via Amazon
+    ("... Amazon Channel") niet."""
     names = {p["provider_name"]: p["provider_id"]
              for p in get(f"/watch/providers/{kind}", watch_region=REGION)["results"]}
     found = {}
-    for want in PROVIDERS:
-        match = next((pid for n, pid in names.items() if n.lower() == want.lower()), None)
-        if match is None:
-            similar = [n for n in names if want.lower()[:5] in n.lower()]
-            print(f"Let op: '{want}' niet gevonden voor {kind}. Gelijkaardig: {similar}")
+    for label, keys in PROVIDERS.items():
+        ids = [str(pid) for n, pid in names.items()
+               if any(k in n.lower() for k in keys) and "channel" not in n.lower()]
+        if ids:
+            found[label] = "|".join(ids)
+            matched = [n for n, pid in names.items() if str(pid) in ids]
+            print(f"{kind} / {label}: {', '.join(matched)}")
         else:
-            found[want] = match
+            print(f"Let op: '{label}' niet gevonden voor {kind}.")
     return found
 
 
